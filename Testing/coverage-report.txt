@@ -1,0 +1,48 @@
+Coverage of white-box target methods (measured with JDI line breakpoints)
+==========================================================================
+
+PriorityCalculator.computePriority()
+  Statement (line) coverage: 10 / 10 = 100%
+  Branch (decision) coverage: 4 / 4 = 100%
+    line 26: both outcomes  | if (impact < MIN_LEVEL || impact > MAX_LEVEL || urgency < MIN_LEVEL || urgency > MAX_LEVEL) {
+    line 30: both outcomes  | if (score >= 9) {
+    line 33: both outcomes  | if (score >= 6) {
+    line 36: both outcomes  | if (score >= 3) {
+
+TokenValidator.validate()
+  Statement (line) coverage: 14 / 14 = 100%
+  Branch (decision) coverage: 5 / 5 = 100%
+    line 26: both outcomes  | if (titleLen < TITLE_MIN || titleLen > TITLE_MAX) {
+    line 30: both outcomes  | if (descLen < DESC_MIN || descLen > DESC_MAX) {
+    line 33: both outcomes  | if (category == null) {
+    line 36: both outcomes  | if (impact < PriorityCalculator.MIN_LEVEL || impact > PriorityCalculator.MAX_LEVEL) {
+    line 39: both outcomes  | if (urgency < PriorityCalculator.MIN_LEVEL || urgency > PriorityCalculator.MAX_LEVEL) {
+
+WorkflowRules.canReopen()
+  Statement (line) coverage: 8 / 8 = 100%
+  Branch (decision) coverage: 3 / 3 = 100%
+    line 83: both outcomes  | if (token.getStatus() != RESOLVED) {                                   // node 1
+    line 86: both outcomes  | if (token.getReopenCount() >= MAX_REOPENS) {                           // node 3
+    line 90: both outcomes  | if (hours <= REOPEN_WINDOW_DAYS * 24L) {                               // node 5
+
+AuthService.login()
+  Statement (line) coverage: 20 / 20 = 100%
+  Branch (decision) coverage: 5 / 5 = 100%
+    line 24: both outcomes  | if (user == null) {                                                      // node 2
+    line 27: both outcomes  | if (!user.isActive()) {                                                  // node 4
+    line 30: both outcomes  | if (user.isLocked()) {                                                   // node 6
+    line 34: both outcomes  | if (!hash.equals(user.getPasswordHash())) {                              // node 8
+    line 36: both outcomes  | if (attempts >= MAX_FAILED_ATTEMPTS) {                               // node 9
+
+AssignmentEngine.selectTechnician()
+  Statement (line) coverage: 14 / 14 = 100%
+  Branch (decision) coverage: 4 / 4 = 100%
+    line 28: both outcomes  | for (Technician t : technicians) {                                   // node 2
+    line 29: both outcomes  | if (!isEligible(t, category)) {                                  // node 3
+    line 33: both outcomes  | if (load >= MAX_ACTIVE_TOKENS) {                                 // node 5
+    line 36: both outcomes  | if (load < bestLoad                                              // node 6
+
+AssignmentEngine.isEligible()
+  Statement (line) coverage: 1 / 1 = 100%
+  Branch (decision) coverage: 1 / 1 = 100%
+    line 46: both outcomes  | return t.isActive() && !t.isLocked() && t.hasSkill(category);
